@@ -1,0 +1,148 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --background: #000000;
+  --foreground: #ffffff;
+  --accent-glow: rgba(59, 130, 246, 0.5);
+  --border-glow: rgba(255, 255, 255, 0.1);
+}
+
+body {
+  color: var(--foreground);
+  background: var(--background);
+  min-height: 100vh;
+  font-family: 'Inter', sans-serif;
+  overflow-x: hidden;
+}
+
+@layer utilities {
+  .grok-bg {
+    background-color: #000000;
+    background-image: 
+      radial-gradient(circle at 50% 50%, rgba(20, 20, 20, 1) 0%, rgba(0, 0, 0, 1) 100%);
+  }
+
+  /* Grid Background Effect */
+  .grid-bg {
+    background-size: 50px 50px;
+    background-image:
+      linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+    mask-image: radial-gradient(circle at 50% 50%, black 40%, transparent 100%);
+  }
+
+  /* Moving Stars / Particles */
+  .stars {
+    background-image: 
+      radial-gradient(1px 1px at 20px 30px, #eee, rgba(0,0,0,0)),
+      radial-gradient(1px 1px at 40px 70px, #fff, rgba(0,0,0,0)),
+      radial-gradient(1px 1px at 50px 160px, #ddd, rgba(0,0,0,0)),
+      radial-gradient(1px 1px at 90px 40px, #fff, rgba(0,0,0,0)),
+      radial-gradient(1px 1px at 130px 80px, #fff, rgba(0,0,0,0));
+    background-repeat: repeat;
+    background-size: 200px 200px;
+    animation: stars 100s linear infinite;
+    opacity: 0.3;
+  }
+
+  @keyframes stars {
+    from { background-position: 0 0; }
+    to { background-position: 0 1000px; }
+  }
+
+  /* Input Styling - Enhanced Visibility */
+  .grok-input {
+    @apply w-full bg-white/5 border border-white/20 px-4 py-4 text-lg text-white placeholder-white/40 
+    focus:outline-none focus:border-white/60 focus:bg-white/10 focus:shadow-[0_0_15px_rgba(255,255,255,0.1)]
+    transition-all duration-300 font-light tracking-wide rounded-lg backdrop-blur-sm;
+    box-shadow: inset 0 2px 4px rgba(0,0,0,0.2);
+  }
+
+  .grok-input:hover {
+    @apply border-white/40 bg-white/10 shadow-[0_0_10px_rgba(255,255,255,0.05)];
+  }
+
+  /* Button Styling */
+  .grok-btn {
+    @apply relative overflow-hidden px-8 py-3 rounded-full font-bold text-sm tracking-widest uppercase text-black
+    bg-gradient-to-b from-white to-gray-300
+    hover:to-white hover:scale-105 active:scale-95 transition-all duration-300 
+    shadow-[0_0_20px_rgba(255,255,255,0.2),inset_0_1px_0_rgba(255,255,255,0.5)]
+    border border-white/50;
+  }
+  
+  .grok-btn::before {
+    content: '';
+    @apply absolute inset-0 bg-white/30 transform -translate-x-full skew-x-12 transition-transform duration-500;
+  }
+  
+  .grok-btn:hover::before {
+    @apply translate-x-full;
+  }
+
+  .grok-btn-secondary {
+    @apply px-6 py-2 rounded-full border border-white/20 text-white/80 text-xs font-medium tracking-wide uppercase
+    bg-white/5 hover:bg-white/15 hover:text-white hover:border-white/50 hover:shadow-[0_0_15px_rgba(255,255,255,0.1)]
+    transition-all duration-300 backdrop-blur-sm;
+  }
+
+  /* Card / Container - Enhanced Texture */
+  .grok-card {
+    @apply bg-black/60 backdrop-blur-xl border border-white/10 rounded-2xl p-8 shadow-2xl relative overflow-hidden;
+    box-shadow: 
+      0 0 0 1px rgba(255, 255, 255, 0.05),
+      0 20px 50px -10px rgba(0, 0, 0, 0.8),
+      inset 0 0 20px rgba(255, 255, 255, 0.02);
+  }
+  
+  .grok-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+  }
+
+  /* Text Effects - Improved Glow */
+  .text-glow {
+    filter: 
+      drop-shadow(0 0 2px rgba(255, 255, 255, 0.9))
+      drop-shadow(0 0 10px rgba(255, 255, 255, 0.6))
+      drop-shadow(0 0 30px rgba(59, 130, 246, 0.4)); /* Blue tint for depth */
+  }
+
+  .font-orbitron {
+    font-family: var(--font-orbitron), sans-serif;
+  }
+
+  /* Scrollbar */
+  .grok-scrollbar::-webkit-scrollbar {
+    width: 6px;
+  }
+  
+  .grok-scrollbar::-webkit-scrollbar-track {
+    @apply bg-transparent;
+  }
+  
+  .grok-scrollbar::-webkit-scrollbar-thumb {
+    @apply bg-white/20 rounded-full hover:bg-white/40 transition-colors;
+  }
+}
+
+/* Animations */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.6s ease-out forwards;
+}
+
+.delay-100 { animation-delay: 0.1s; }
+.delay-200 { animation-delay: 0.2s; }
+.delay-300 { animation-delay: 0.3s; }
